@@ -1,4 +1,4 @@
-## Setting up elasticsearch authentication/authorization.
+## Setting up elasticsearch.
 
 Assuming that the current directory is the toplevel docker-elk repository directory.
 
@@ -84,4 +84,5 @@ curl --user 'admin:PASSWORD' -XPUT 'http://localhost:9200/.kibana-devnull' # ass
 
 
 3. Elasticsearch backups
+
 Copy elasticsearch/d4c_scripts/backup_template.sh to elasticsearch/d4c_scripts/backup.sh and customize it.
