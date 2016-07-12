@@ -144,3 +144,19 @@ and e.g.:
       document_type: nginx-error
 
 ```
+
+## Proxying through d4c_webif
+
+On d4c_webif create a tunnel to kibana, e.g.:
+```
+sudo autossh -M 0 -N -L 5601:localhost:5601 -o "ServerAliveInterval 30" -o "ServerAliveCountMax 2" -o "StrictHostKeyChecking=no" -o "BchMode=yes" -i /home/ubuntu/tunnelsshkey tunnel@elk.data4cure.com
+```
+and set up nignx:
+```
+    location /logs {
+        rewrite ^/logs/(.*)$ /$1 break;
+        proxy_pass http://localhost:5601;
+    }
+```
+
+Kibana can then be reached e.g. at https://dev4.data4cure.com/logs/app/kibana
