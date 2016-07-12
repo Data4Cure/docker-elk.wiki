@@ -2,7 +2,7 @@
 
 Assuming that the current directory is the toplevel docker-elk repository directory.
 
-1. Generating certificates for search-guard-ssl
+- Generating certificates for search-guard-ssl
 
 Scripts from search-guard-ssl repo can be used. The following may be executed outside of docker.
 ```
@@ -23,7 +23,7 @@ cp search-guard-ssl/example-pki-scripts/admin-keystore.jks elasticsearch/config/
 ```
 Copy elasticsearch/config/elasticsearch_template.yml to elasticsearch/config/elasticsearch.yml and customize it
 
-2. Setting up users/roles/permissions in search-guard.
+- Setting up users/roles/permissions in search-guard.
 
 The following may be executed outside of docker.
 
@@ -83,6 +83,6 @@ curl --user 'admin:PASSWORD' -XPUT 'http://localhost:9200/.kibana-devnull' # ass
 ```
 
 
-3. Elasticsearch backups
+- Elasticsearch backups
 
 Copy elasticsearch/d4c_scripts/backup_template.sh to elasticsearch/d4c_scripts/backup.sh and customize it.
