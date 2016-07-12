@@ -112,3 +112,35 @@ LOGSTASH_HANDLER = {
     'tags': [], # list of tags. Default: None.                                                                                                                                                                                                                                                                          
 }
 ```
+
+Use filebeat with:
+```
+output:
+  logstash:
+    hosts: ["localhost:15044"]
+```
+
+and e.g.:
+```
+  prospectors:
+    - paths:
+        - /var/log/auth.log
+      input_type: log
+      document_type: auth-log
+
+    - paths:
+        - /var/log/mail.log
+      input_type: log
+      document_type: mail-log
+
+    - paths:
+        - /var/log/nginx/access.log
+      input_type: log
+      document_type: nginx-access
+
+    - paths:
+        - /var/log/nginx/error.log
+      input_type: log
+      document_type: nginx-error
+
+```
