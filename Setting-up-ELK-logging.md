@@ -45,3 +45,6 @@ bash plugins/search-guard-2/tools/sgadmin.sh \
    -tspass "$ADMIN_PASS" \
    -nhnv
 ```
+
+3. Elasticsearch backups
+Copy elasticsearch/d4c_scripts/backup_template.sh to elasticsearch/d4c_scripts/backup.sh and customize it.
