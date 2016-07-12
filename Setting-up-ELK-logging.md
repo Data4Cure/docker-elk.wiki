@@ -87,6 +87,10 @@ curl --user 'admin:PASSWORD' -XPUT 'http://localhost:9200/.kibana-devnull' # ass
 
 Copy elasticsearch/d4c_scripts/backup_template.sh to elasticsearch/d4c_scripts/backup.sh and customize it.
 
+Add backups to cron:
+```
+crontab crontab
+```
 
 ## Setting up kibana
 
