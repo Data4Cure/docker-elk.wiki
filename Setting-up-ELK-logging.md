@@ -86,3 +86,29 @@ curl --user 'admin:PASSWORD' -XPUT 'http://localhost:9200/.kibana-devnull' # ass
 - Elasticsearch backups
 
 Copy elasticsearch/d4c_scripts/backup_template.sh to elasticsearch/d4c_scripts/backup.sh and customize it.
+
+
+## Setting up kibana
+
+Copy kibana/config/kibana_template.yml to kibana/config/kibana.yml and customize it.
+
+
+## Setting up logstash and django/filebeat logging
+
+Copy logstash/config/logstash_template.yml to logstash/config/logstash.yml and customize it.
+
+Currently a tunnel needs to be setup on the machine that needs to log something (see https://github.com/Data4Cure/docker-elk/blob/master/client_setup.sh). **TODO do this properly with certificates**
+
+In django use something like:
+```
+LOGSTASH_HANDLER = {
+    'level': 'INFO',
+    'class': 'logstash.TCPLogstashHandler',
+    'host': 'localhost',
+    'port': 5045, # Default value: 5959                                                                                                                                                                                                                                                                                        
+    'version': 1, # Version of logstash event schema. Default value: 0 (for backward compatibility of the library)                                                                                                                                                                                                             
+    'message_type': 'logstash',  # 'type' field in logstash message. Default value: 'logstash'.                                                                                                                                                                                                                                
+    'fqdn': False, # Fully qualified domain name. Default value: false.                                                                                                                                                                                                                                                        
+    'tags': [], # list of tags. Default: None.                                                                                                                                                                                                                                                                          
+}
+```
