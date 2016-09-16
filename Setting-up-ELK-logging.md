@@ -209,6 +209,15 @@ and e.g.:
       input_type: log
       document_type: nginx-error
 
+    - paths:
+        - /encrypted_1/ubuntu/snort/docker-snort/data/var/log/snort/alert
+      input_type: log
+      document_type: snort-alert
+      multiline:
+        pattern: ^\[\*\*\]
+        negate: true
+        match: after
+
 ```
 
 ## Proxying through d4c_webif
