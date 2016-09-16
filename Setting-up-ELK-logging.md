@@ -54,7 +54,20 @@ Add the following to sg_config.yml under searchguard.dynamic.authc:
           type: internal
 ```
 
-For example to restrict access to some indexes the following role might be used:
+Generating hashed passwords (inside docker) for sg_internal_users.yml:
+```
+plugins/search-guard-2/tools/hasher.sh -p mycleartextpassword
+```
+Leave/create only the following users:
+```
+logstash
+kibanaserver
+kibanaro
+auditor
+admin
+```
+
+For example to restrict access to some indexes the following role might be used (sg_roles.yml):
 ```
 d4c_auditor:
   cluster:
@@ -83,6 +96,30 @@ d4c_auditor:
     '?kibana-devnull':
       '*':
         - READ
+```
+
+In sg_roles_mapping.yml leave only:
+```
+sg_logstash:
+  users:
+    - logstash
+
+sg_kibana4_server:
+  users:
+    - kibanaserver
+
+sg_kibana4:
+  users:
+    - kibanaro
+
+sg_all_access:
+  users:
+    - admin
+#     - adm
+
+d4c_auditor:
+  users:
+    - auditor
 ```
 
 The following must be run inside the running docker elastic instance for the sgconfig changes to get noticed:
