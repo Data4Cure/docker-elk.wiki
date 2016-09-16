@@ -40,7 +40,21 @@ git checkout tags/v2.3.3.1
 cp -r sgconfig  ../elasticsearch/sgconfig
 ```
 
-Edit the files in sgconfig. See https://github.com/floragunncom/search-guard-docs/blob/master/configuration.md and https://github.com/floragunncom/search-guard-docs/blob/master/kibana.md For example to restrict access to some indexes the following role might be used:
+Edit the files in sgconfig. See https://github.com/floragunncom/search-guard-docs/blob/master/configuration.md and https://github.com/floragunncom/search-guard-docs/blob/master/kibana.md
+
+Add the following to sg_config.yml under searchguard.dynamic.authc:
+```
+      kibana_auth_domain:
+        enabled: true
+        order: 1
+        http_authenticator:
+          type: basic
+          challenge: true
+        authentication_backend:
+          type: internal
+```
+
+For example to restrict access to some indexes the following role might be used:
 ```
 d4c_auditor:
   cluster:
