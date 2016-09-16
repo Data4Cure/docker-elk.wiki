@@ -142,7 +142,7 @@ curl --user 'admin:PASSWORD' -XPUT 'http://localhost:9200/.kibana-devnull' # ass
 
 - Elasticsearch backups
 
-Copy elasticsearch/d4c_scripts/backup_template.sh to elasticsearch/d4c_scripts/backup.sh and customize it.
+Copy elasticsearch/d4c_scripts/backup_template.sh to elasticsearch/d4c_scripts/backup.sh and customize it (in particular remove aws access key to use IAM role based auth).
 
 Add backups to cron:
 ```
