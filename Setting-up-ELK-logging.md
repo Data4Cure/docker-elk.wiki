@@ -6,7 +6,7 @@ Assuming that the current directory is the toplevel docker-elk repository direct
 
 Scripts from search-guard-ssl repo can be used.
 
-Change -validity in the scripts e.g. to 10000 days.
+Change -validity in the scripts e.g. to 10000 days (10 years is max actually?).
 
 The following may be executed outside of docker.
 ```
