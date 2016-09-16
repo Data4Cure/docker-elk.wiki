@@ -128,8 +128,8 @@ bash plugins/search-guard-2/tools/sgadmin.sh \
    -cd plugins/search-guard-2/sgconfig/ \
    -ks config/admin-keystore.jks \
    -ts config/truststore.jks  \
-   -kspass "$KS_PASS" \
-   -tspass "$ADMIN_PASS" \
+   -kspass "$ADMIN_PASS" \
+   -tspass "$KS_PASS" \
    -nhnv
 ```
 
