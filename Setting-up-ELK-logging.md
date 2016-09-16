@@ -151,7 +151,7 @@ crontab crontab
 
 ## Setting up kibana
 
-Copy kibana/config/kibana_template.yml to kibana/config/kibana.yml and customize it.
+Copy kibana/config/kibana_template.yml to kibana/config/kibana.yml and customize it. Probably only elasticsearch.password needs to be changed.
 
 
 ## Setting up logstash and django/filebeat logging
