@@ -22,6 +22,7 @@ cd example-pki-scripts
 ./gen_root_ca.sh "$CA_PASS" "$KS_PASS"
 ./gen_node_cert.sh 0 "$NODE_0_PASS" "$CA_PASS"
 ./gen_client_node_cert.sh admin "$ADMIN_PASS" "$CA_PASS"
+cd ../..
 cp search-guard-ssl/example-pki-scripts/truststore.jks elasticsearch/config/
 cp search-guard-ssl/example-pki-scripts/node-0-keystore.jks elasticsearch/config/
 cp search-guard-ssl/example-pki-scripts/admin-keystore.jks elasticsearch/config/
