@@ -4,7 +4,11 @@ Assuming that the current directory is the toplevel docker-elk repository direct
 
 - Generating certificates for search-guard-ssl
 
-Scripts from search-guard-ssl repo can be used. The following may be executed outside of docker.
+Scripts from search-guard-ssl repo can be used.
+
+Change -validity in the scripts e.g. to 10000 days.
+
+The following may be executed outside of docker.
 ```
 git clone https://github.com/floragunncom/search-guard-ssl.git search-guard-ssl
 cd search-guard-ssl
