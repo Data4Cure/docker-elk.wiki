@@ -208,7 +208,7 @@ and e.g.:
 
 ## Proxying through d4c_webif
 
-On d4c_webif create a tunnel to kibana, e.g.:
+On d4c_webif create a tunnel to kibana, e.g. (actually it's better to add the 5601 to the /etc/init/loggingtunnel.conf created by client_setup.sh script):
 ```
 sudo autossh -M 0 -N -L 5601:localhost:5601 -o "ServerAliveInterval 30" -o "ServerAliveCountMax 2" -o "StrictHostKeyChecking=no" -o "BchMode=yes" -i /home/ubuntu/tunnelsshkey tunnel@elk.data4cure.com
 ```
