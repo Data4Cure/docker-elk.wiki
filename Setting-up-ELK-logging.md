@@ -156,7 +156,7 @@ Copy kibana/config/kibana_template.yml to kibana/config/kibana.yml and customize
 
 ## Setting up logstash and django/filebeat logging
 
-Copy logstash/config/logstash_template.yml to logstash/config/logstash.yml and customize it.
+Copy logstash/config/logstash_template.yml to logstash/config/logstash.yml and customize it. Probably only pasword and truststore_password needs to be changed. Copy truststore.jks to logstash/config.
 
 Currently a tunnel needs to be setup on the machine that needs to log something (see https://github.com/Data4Cure/docker-elk/blob/master/client_setup.sh). **TODO do this properly with certificates**
 
