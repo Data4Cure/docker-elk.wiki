@@ -218,6 +218,20 @@ and e.g.:
         negate: true
         match: after
 
+    - paths:
+        - /var/log/clamav/clamav-*
+      input_type: log
+      document_type: clamscan
+      multiline:
+        pattern: '^----------- Finished daily scan on'
+        negate: true
+        match: before
+
+    - paths:
+        - /var/log/unattended-upgrades/unattended-upgrades.log
+      input_type: log
+      document_type: unattended-upgrades
+
 ```
 
 ## Proxying through d4c_webif
