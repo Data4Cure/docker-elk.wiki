@@ -192,14 +192,21 @@ LOGSTASH_HANDLER = {
 
 ### Filebeat
 
-Use filebeat with the logging tunnel on localhost (comment out outher outputs):
+Set `filebeat` to use the logging tunnel on localhost by editting `/etc/filebeat/filebeat.yml`:
+
+First the `outputs` section (comment out other outputs e.g. `elasticsearch`):
 ```
 output:
   logstash:
     hosts: ["localhost:15044"]
 ```
+or, if newer `filebeat` version:
+```
+output.logstash:
+  hosts: ["localhost:15044"]
+```
 
-and e.g.:
+and then the `prospectors` section:
 ```
   prospectors:
     - paths:
@@ -244,7 +251,6 @@ and e.g.:
         - /var/log/unattended-upgrades/unattended-upgrades.log
       input_type: log
       document_type: unattended-upgrades
-
 ```
 
 ## Proxying through d4c_webif
