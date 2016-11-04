@@ -171,7 +171,7 @@ Copy logstash/config/logstash_template.yml to logstash/config/logstash.yml and c
   * https://github.com/Data4Cure/docker-elk/blob/master/client_setup_systemd.sh (on systems that use systemd, e.g. Ubuntu 16.04; check version with e.g. `lsb_release -a`).
 
 The two arguments:
-* tunnelsshkey: the ssh key file that needs to be used should be lying somewhere on the ELK machine (maybe somewhere in /encrypted_1 or in /root or /home/ubuntu). Alternatively, if any of the servers is already setup with logging, see `/home/ubuntu/tunnelsshkey` on that server. Just to be sure `chmod 0400 tunnelsshkey`.
+* tunnelsshkey: the ssh key file that needs to be used should be lying somewhere on the ELK machine (maybe somewhere in /encrypted_1 or in /root or /home/ubuntu). Alternatively, if any of the servers is already setup with logging, see `/home/ubuntu/tunnelsshkey` on that server. *Make sure* to `chmod 0400 tunnelsshkey` prior to running the script.
 * logstash_host: either DNS name or local IP of logs (e.g. PLATFORMNAME-logs.data4cure.com)
 
 ## Django
