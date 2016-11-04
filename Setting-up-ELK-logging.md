@@ -163,7 +163,10 @@ Copy kibana/config/kibana_template.yml to kibana/config/kibana.yml and customize
 
 Copy logstash/config/logstash_template.yml to logstash/config/logstash.yml and customize it. Probably only pasword and truststore_password needs to be changed. Copy truststore.jks to logstash/config.
 
-Currently a tunnel needs to be setup on the machine that needs to log something (see https://github.com/Data4Cure/docker-elk/blob/master/client_setup.sh). **TODO do this properly with certificates**
+### Logging tunnel
+
+* Currently a tunnel needs to be setup on the machine that needs to log something. **TODO do this properly with certificates**
+* See (and run) https://github.com/Data4Cure/docker-elk/blob/master/client_setup.sh or https://github.com/Data4Cure/docker-elk/blob/master/client_setup_systemd.sh (on systems that uses systemd, e.g. Ubuntu 16.04)). The tunnelsshkey should be lying somewhere on the ELK machine (maybe in /root or /home/ubuntu ?).
 
 In django use something like:
 ```
