@@ -253,18 +253,6 @@ and then the `prospectors` section:
       document_type: unattended-upgrades
 ```
 
-or, with newer versions of `filebeat`, e.g. the clamAV section:
-```
-    - paths:
-        - /var/log/clamav/clamav-*
-      input_type: log
-      document_type: clamscan
-      multiline:
-        pattern: '^----------- Finished daily scan on'
-        negate: true
-        match: before
-```
-
 ## Proxying through d4c_webif
 
 On d4c_webif create a tunnel to kibana, e.g. (actually it's better to add the 5601 to the /etc/init/loggingtunnel.conf created by client_setup.sh script):
