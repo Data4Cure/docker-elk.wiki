@@ -166,7 +166,9 @@ Copy logstash/config/logstash_template.yml to logstash/config/logstash.yml and c
 ### Logging tunnel
 
 * Currently a tunnel needs to be setup on the machine that needs to log something. **TODO do this properly with certificates**
-* See (and run) https://github.com/Data4Cure/docker-elk/blob/master/client_setup.sh or https://github.com/Data4Cure/docker-elk/blob/master/client_setup_systemd.sh (on systems that uses systemd, e.g. Ubuntu 16.04)). The tunnelsshkey should be lying somewhere on the ELK machine (maybe in /root or /home/ubuntu ?).
+* See (and run) https://github.com/Data4Cure/docker-elk/blob/master/client_setup.sh or https://github.com/Data4Cure/docker-elk/blob/master/client_setup_systemd.sh (on systems that uses systemd, e.g. Ubuntu 16.04)). The tunnelsshkey that needs to be used should be lying somewhere on the ELK machine (maybe in /root or /home/ubuntu). Either dns name or local ip of the logging server can be used (e.g. PLATFORMNAME-logs.data4cure.com).
+
+## Django
 
 In django use something like:
 ```
@@ -181,6 +183,8 @@ LOGSTASH_HANDLER = {
     'tags': [], # list of tags. Default: None.                                                                                                                                                                                                                                                                          
 }
 ```
+
+### Filebeat
 
 Use filebeat with:
 ```
