@@ -165,8 +165,12 @@ Copy logstash/config/logstash_template.yml to logstash/config/logstash.yml and c
 
 ### Logging tunnel
 
-* Currently a tunnel needs to be setup on the machine that needs to log something. **TODO do this properly with certificates**
-* See (and run) https://github.com/Data4Cure/docker-elk/blob/master/client_setup.sh or https://github.com/Data4Cure/docker-elk/blob/master/client_setup_systemd.sh (on systems that use systemd, e.g. Ubuntu 16.04). The tunnelsshkey that needs to be used should be lying somewhere on the ELK machine (maybe somewhere in /encrypted_1 or in /root or /home/ubuntu). Just to be sure `chmod 0400 tunnelsshkey`. Either dns name or local ip of the logging server can be used (e.g. PLATFORMNAME-logs.data4cure.com) in client_setup.sh/client_setup_systemd.sh.
+* A tunnel needs to be setup on the machine that needs to log something. **TODO: do this properly with certificates**
+* See (and run) one of:
+  * https://github.com/Data4Cure/docker-elk/blob/master/client_setup.sh
+  * https://github.com/Data4Cure/docker-elk/blob/master/client_setup_systemd.sh (on systems that use systemd, e.g. Ubuntu 16.04).
+
+The tunnelsshkey that needs to be used should be lying somewhere on the ELK machine (maybe somewhere in /encrypted_1 or in /root or /home/ubuntu). Just to be sure `chmod 0400 tunnelsshkey`. Either dns name or local ip of the logging server can be used (e.g. PLATFORMNAME-logs.data4cure.com) in client_setup.sh/client_setup_systemd.sh.
 
 ## Django
 
