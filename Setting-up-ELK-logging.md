@@ -186,7 +186,7 @@ LOGSTASH_HANDLER = {
 
 ### Filebeat
 
-Use filebeat with:
+Use filebeat with the logging tunnel on localhost (comment out outher outputs):
 ```
 output:
   logstash:
